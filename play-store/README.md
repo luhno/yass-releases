@@ -38,7 +38,8 @@ Estas respostas valem para um build **sem anúncios e sem nada à venda**. Se is
 | Anúncios | Não |
 | ID de publicidade | Não. O manifesto do AAB não pode ter a permissão `AD_ID` |
 | Segurança dos dados | Não coleta nem compartilha dados. O formulário é obrigatório mesmo assim |
-| Público-alvo | 13 a 15, 16 a 17 e 18 ou mais (**a confirmar**) |
+| Público-alvo | 13 a 15, 16 a 17 e 18 ou mais |
+| A ficha pode atrair crianças sem querer? (se o Console perguntar) | Sim. O visual é fofo e colorido, e o Google confere as imagens. Leia na tela o efeito da resposta: a ficha pode ganhar o selo "Não foi criado para crianças" |
 | App de notícias, saúde, finanças ou governo | Não. O dinheiro e o banco são só do jogo |
 
 ### Classificação de conteúdo (questionário IARC)
@@ -60,7 +61,7 @@ Categoria: jogo.
 
 - [ ] Ligar o GitHub Pages: *Settings → Pages → Deploy from a branch → `main` → `/docs`*, e abrir o link da política
 - [ ] Definir o e-mail de contato
-- [ ] Confirmar o público-alvo
+- [x] Público-alvo definido: 13 anos ou mais
 - [ ] Gerar o AAB sem o SDK de anúncios e conferir que o manifesto não tem a permissão `AD_ID` (o APK de teste 0.3.0 tem os dois). A política de privacidade só vale para a Play depois disso
 - [ ] Pôr o link da política de privacidade nos Ajustes do jogo
 - [ ] Teste fechado: contas pessoais criadas depois de 13 nov. 2023 precisam de 12 testadores inscritos por 14 dias seguidos antes de pedir a produção. Chame uns 15, porque quem sai zera a própria contagem
