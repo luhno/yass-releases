@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="pt-BR" class="fechada">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>YASS: Simulador de Mercado</title>
+<link rel="icon" href="img/icone.png" type="image/png">
+<link rel="apple-touch-icon" href="img/icone.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="YASS: Simulador de Mercado">
+<meta property="og:description" content="Abra seu mercadinho, monte a equipe e faça a loja crescer, um dia de cada vez. Um jogo aconchegante para Android.">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:image" content="https://luhno.github.io/yass-releases/img/cartao.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://luhno.github.io/yass-releases/">
+<link rel="alternate" hreflang="pt-BR" href="https://luhno.github.io/yass-releases/">
+<link rel="alternate" hreflang="en" href="https://luhno.github.io/yass-releases/en/">
+<link rel="alternate" hreflang="x-default" href="https://luhno.github.io/yass-releases/">
+<meta property="og:url" content="https://luhno.github.io/yass-releases/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"YASS","alternateName":"YASS: Simulador de Mercado","description":"Abra seu mercadinho, monte a equipe e faça a loja crescer, um dia de cada vez. Um jogo aconchegante para Android.","inLanguage":["pt-BR","en"],"operatingSystem":"Android","applicationCategory":"GameApplication","genre":"Simulation","author":{"@type":"Organization","name":"Luhno Apps"},"url":"https://luhno.github.io/yass-releases/"}</script>
+<meta name="description" content="Abra seu mercadinho, monte a equipe e faça a loja crescer, um dia de cada vez. Um jogo aconchegante para Android.">
+<meta name="theme-color" content="#2F6462">
+<link rel="preload" href="fontes/BagelFatOne.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fontes/Rubik.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body data-par="./" data-base="">
+<a class="pula" href="#convite" data-t="pula">Pular para o convite do teste</a>
+
+<canvas id="cena" role="img" data-ta="cena.descricao" aria-label="A loja do jogo, ao vivo: gente entrando, fazendo compras e passando na calçada."></canvas>
+<div id="fotos" aria-hidden="true"></div>
+<div id="porta" aria-hidden="true"><div class="folha"><img src="img/logo.webp" width="768" height="389" alt=""><p><span data-t="porta.abrindo">Já vai abrir</span></p></div></div>
+
+<header class="topo">
+	<div class="toldo" aria-hidden="true"><div class="pano"></div><div class="ondas"></div><div class="luzinhas"></div></div>
+	<a class="marca" href="#abertura" data-ta="nav.topo" aria-label="YASS, voltar ao começo"><img src="img/logo.webp" width="768" height="389" alt="YASS"></a>
+	<nav>
+		<a class="so-largo" href="#dia-1" data-t="nav.historia">A história</a>
+		<a class="so-largo" href="#gazeta" data-t="nav.gazeta">Gazeta</a>
+		<a class="so-largo" href="#vizinhos" data-t="nav.vizinhos">Vizinhança</a>
+		<a class="so-largo" href="#jogo" data-t="nav.jogo">O jogo</a>
+		<button type="button" id="lingua" data-ta="nav.linguaDica" aria-label="Read this page in English"><span class="so-largo" data-t="nav.lingua">English</span><span class="so-fino" data-t="nav.linguaCurta">EN</span></button>
+		<button type="button" id="som" aria-pressed="false" data-ta="nav.ligaSom" aria-label="Ligar o som"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="caixa-som" d="M4 9.2v5.6c0 .6.5 1 1 1h2.6l4.5 3.6c.7.5 1.6 0 1.6-.8V5.4c0-.8-.9-1.3-1.6-.8L7.6 8.2H5c-.5 0-1 .4-1 1Z"/><path class="onda" d="M16.6 9.2c1.6 1.6 1.6 4 0 5.6M19 6.8c3 3 3 7.4 0 10.4"/><path class="mudo" d="m17 9.6 4.6 4.8M21.6 9.6 17 14.4"/></svg></button>
+	</nav>
+</header>
+
+<aside class="folhinha" aria-hidden="true"><div class="gancho"></div><div class="bloco"><p class="dona" data-loja></p><div class="folhas"><div class="dia"><b></b></div></div><p class="rodape-dia"></p></div></aside>
+
+<main>
+<section id="abertura" class="ato abre" data-ato="abertura">
+	<div class="quadro">
+		<div class="dizer">
+			<h1 data-t="abre.h1">A loja é sua.</h1>
+			<p class="fala" data-t="abre.p">O bairro já está na porta e a prateleira de leite está vazia. Bora trabalhar?</p>
+		</div>
+		<form class="etiqueta-nome" id="nome-form" autocomplete="off">
+			<label for="nome" data-t="abre.nome">Que nome vai na placa?</label>
+			<div class="linha-nome">
+				<input id="nome" name="nome" type="text" maxlength="22" spellcheck="false" autocapitalize="words" enterkeyhint="done">
+				<button type="button" id="outro" data-ta="abre.outro" aria-label="Sugerir outro nome"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.4" y="3.4" width="17.2" height="17.2" rx="4.4"/><circle cx="8.4" cy="8.4" r="1.5"/><circle cx="15.6" cy="8.4" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="8.4" cy="15.6" r="1.5"/><circle cx="15.6" cy="15.6" r="1.5"/></svg></button>
+				<button type="submit" class="pintar" data-t="abre.pintar">Pintar</button>
+			</div>
+			<output class="pintado" for="nome"></output>
+		</form>
+		<div class="acao">
+			<a class="botao" data-cta href="#convite"><span data-t="cta">Entrar no teste</span></a>
+			<p data-t="cta.nota">Para Android, em teste fechado na Google Play.</p>
+		</div>
+	</div>
+	<div id="sol" role="slider" tabindex="0" aria-valuemin="6" aria-valuemax="22" aria-valuenow="9" data-ta="sol.nome" aria-label="Hora do dia"><span class="dica" data-t="sol.dica">Arraste o sol</span></div>
+</section>
+
+<section id="dia-1" class="ato" data-ato="dia1">
+	<div class="palco">
+		<article class="papel bloco-de-notas">
+			<h2 data-t="dia1.h2">No primeiro dia, é tudo com você.</h2>
+			<p data-t="dia1.p">São duas prateleiras, um caixa e um tapume. Você busca a caixa no depósito, abastece, corre para atender e volta.</p>
+			<div class="tarefas">
+				<p class="titulo-lista" data-t="dia1.lista">Para hoje</p>
+				<ul>
+					<li id="t-leite"><i></i><span data-t="dia1.leite">Abastecer o leite</span><button type="button" id="abastece" class="botao-chapa"><span data-t="dia1.b0">Abastecer</span></button></li>
+					<li id="t-atende"><i></i><span data-t="dia1.atende">Atender quem chegar</span></li>
+					<li id="t-nome"><i></i><span data-t="dia1.placa">Aprender o nome de todo mundo</span></li>
+				</ul>
+			</div>
+			<p class="fim-do-dia" aria-live="polite"></p>
+		</article>
+	</div>
+</section>
+
+<section id="chega" class="ato longo" data-ato="chega">
+	<div class="palco">
+		<div class="dupla">
+			<article class="papel cartaz"><h2 data-t="chega.h2">Todo dia chega alguma coisa.</h2><p data-t="chega.p">Primeiro a geladeira, depois o cereal, o iogurte, o sorvete. No dia 9 o tapume cai e aparece mais loja atrás.</p></article>
+			<div class="impressora"><div class="saida"><div class="cupom"><p class="cupom-loja" data-loja></p><p class="cupom-titulo" data-t="chega.cupom">O que chegou</p><ol id="chegou"><li><img src="img/icones/soda.webp" width="34" height="34" alt="" loading="lazy"><span><b>Dia 2</b> Geladeira de refrigerante</span></li><li><img src="img/icones/cereal.webp" width="34" height="34" alt="" loading="lazy"><span><b>Dia 3</b> Gôndola de cereal</span></li><li><img src="img/icones/candy.webp" width="34" height="34" alt="" loading="lazy"><span><b>Dia 4</b> Balinhas no caixa</span></li><li><img src="img/icones/yogurt.webp" width="34" height="34" alt="" loading="lazy"><span><b>Dia 5</b> Geladeira de iogurte</span></li><li><img src="img/icones/dish_soap.webp" width="34" height="34" alt="" loading="lazy"><span><b>Dia 6</b> Detergente</span></li><li><img src="img/icones/ice_cream.webp" width="34" height="34" alt="" loading="lazy"><span><b>Dia 7</b> Freezer de sorvete</span></li><li><img src="img/icones/apple.webp" width="34" height="34" alt="" loading="lazy"><span><b>Dia 8</b> Banca de hortifrúti</span></li><li><img src="img/icones/juice.webp" width="34" height="34" alt="" loading="lazy"><span><b>Dia 9</b> Suco, e adeus tapume</span></li><li><img src="img/icones/toilet_paper.webp" width="34" height="34" alt="" loading="lazy"><span><b>Dia 10</b> Papel higiênico</span></li><li><img src="img/icones/register.webp" width="34" height="34" alt="" loading="lazy"><span><b>Dia 11</b> Caixa número 2</span></li></ol></div></div><div class="boca"></div></div>
+		</div>
+	</div>
+</section>
+
+<section id="equipe" class="ato" data-ato="equipe">
+	<div class="palco">
+		<div class="pilha">
+			<ul class="crachas" id="crachas"><li data-dia="12" style="--r:-3deg"><img src="img/cracha/rita.webp" width="216" height="216" alt=""><b>Rita</b><span>Caixa 1</span></li><li data-dia="14" style="--r:1.5deg"><img src="img/cracha/nina.webp" width="216" height="216" alt=""><b>Nina</b><span>Reposição</span></li><li data-dia="22" style="--r:4deg"><img src="img/cracha/lu.webp" width="216" height="216" alt=""><b>Lu</b><span>Caixa 2</span></li></ul>
+			<article class="papel cartaz"><h2 data-t="equipe.h2">Aí você contrata a Rita.</h2><p data-t="equipe.p">Ela assume o caixa e você ganha as duas mãos de volta. Cada pessoa nova tira uma tarefa de você e deixa uma decisão no lugar. E a cada 4 dias tem folha de pagamento.</p></article>
+		</div>
+	</div>
+</section>
+
+<section id="preco" class="ato" data-ato="preco">
+	<div class="palco">
+		<article class="papel etiqueta-preco">
+			<h2 data-t="preco.h2">O preço é você quem põe.</h2>
+			<p data-t="preco.p">Caro demais, o cliente vai embora. Mexa na etiqueta da maçã e olhe a cara deles.</p>
+			<div class="remarca" role="group" data-ta="preco.maca" aria-label="Maçã">
+				<button type="button" id="menos" data-ta="preco.menos" aria-label="Baixar o preço"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+				<div class="valor" aria-live="polite"><small></small><b></b><sup></sup></div>
+				<button type="button" id="mais" data-ta="preco.mais" aria-label="Subir o preço"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button>
+			</div>
+			<p class="veredito"><b></b><span class="levam"></span></p>
+			<p class="conta"><span class="atacado"></span><span class="lucro"></span></p>
+		</article>
+	</div>
+</section>
+
+<section id="rua" class="ato" data-ato="rua">
+	<div class="palco">
+		<div class="dupla">
+			<article class="papel cartaz"><h2 data-t="rua.h2">O bairro inteiro passa na porta.</h2><p data-t="rua.p">A Juju anota encomenda no caderninho, a lambreta sai para entregar e o 214 para bem na frente.</p><p class="toque" data-t="rua.toque">Toque em quem estiver passando.</p></article>
+			<div class="caderno so-largo"><p data-t="rua.caderno">Encomendas da Juju</p><ul id="pedidos"><li>3 leites para a vizinha do 3B</li><li>1 pão para o seu Hilário</li><li>cereal (o sobrinho pediu)</li><li>1 bala para mim</li></ul></div>
+		</div>
+	</div>
+</section>
+
+<section id="ala" class="ato" data-ato="ala">
+	<div class="palco">
+		<article class="planta">
+			<h2 data-t="ala.h2">Um dia, a parede anda.</h2>
+			<p data-t="ala.p">No dia 51 o vizinho cede um pedaço do quintal e a loja ganha uma ala inteira: flores, ração, frios e empório. Ele só pediu que o varal aparecesse pela janela.</p>
+			<svg viewBox="0 0 320 150" aria-hidden="true">
+				<g class="risco"><path d="M118 20h180v108h-84m-30 0h-66"/><path class="porta-planta" d="M184 128a30 30 0 0 1 30 0"/><path d="M150 32h28v9h-28zM190 32h28v9h-28zM230 32h28v9h-28zM150 62h28v9h-28zM190 62h28v9h-28zM230 62h28v9h-28z"/><path d="M146 96h12v18h-12zM172 96h12v18h-12z"/></g>
+				<g class="risco ala-nova"><path d="M118 20H22v108h96"/><path d="M32 34h9v24h-9zM32 90h9v24h-9zM56 32h22v9H56zM84 32h22v9H84zM56 104h40v9H56z"/></g>
+				<path class="parede-velha" d="M118 20v108"/>
+				<g class="letras"><text x="73" y="79" text-anchor="middle" data-t="ala.depois">Ala nova</text><text x="237" y="106" text-anchor="middle" data-t="ala.antes">Antes</text></g>
+			</svg>
+		</article>
+	</div>
+</section>
+
+<section id="melhor" class="ato" data-ato="melhor">
+	<div class="palco">
+		<article class="diploma">
+			<svg class="selo" viewBox="0 0 120 150" aria-hidden="true"><path class="fita" d="m38 84-14 58 22-12 14 18 6-58zM82 84l14 58-22-12-14 18-6-58z"/><path class="roda" d="M60.0 5.4L64.0 10.2L67.2 15.2L71.9 11.6L77.3 8.5L79.4 14.3L80.7 20.1L86.4 18.3L92.5 17.2L92.5 23.5L91.7 29.4L97.7 29.6L103.8 30.7L101.7 36.6L98.9 41.8L104.4 44.1L109.8 47.2L105.8 52.0L101.4 56.0L105.8 60.0L109.8 64.8L104.4 67.9L98.9 70.2L101.7 75.4L103.8 81.3L97.7 82.4L91.7 82.6L92.5 88.5L92.5 94.8L86.4 93.7L80.7 91.9L79.4 97.7L77.3 103.5L71.9 100.4L67.2 96.8L64.0 101.8L60.0 106.6L56.0 101.8L52.8 96.8L48.1 100.4L42.7 103.5L40.6 97.7L39.3 91.9L33.6 93.7L27.5 94.8L27.5 88.5L28.3 82.6L22.3 82.4L16.2 81.3L18.3 75.4L21.1 70.2L15.6 67.9L10.2 64.8L14.2 60.0L18.6 56.0L14.2 52.0L10.2 47.2L15.6 44.1L21.1 41.8L18.3 36.6L16.2 30.7L22.3 29.6L28.3 29.4L27.5 23.5L27.5 17.2L33.6 18.3L39.3 20.1L40.6 14.3L42.7 8.5L48.1 11.6L52.8 15.2L56.0 10.2L60.0 5.4Z"/><circle class="miolo" cx="60" cy="56" r="33"/><path class="estrela" d="m60 34 6.6 14.2 15.5 1.9-11.4 10.6 3 15.3L60 68.4 46.3 76l3-15.3-11.4-10.6 15.5-1.9z"/></svg>
+			<h2 data-t="melhor.h2">A melhor loja do bairro.</h2>
+			<p class="dado"><span data-t="melhor.dado">O júri do bairro reconhece</span><b data-loja></b><span data-t="melhor.como">como a melhor loja do bairro</span></p>
+			<p data-t="melhor.p">Fachada reformada, luz no letreiro, selo dourado na porta. E tudo começou com duas prateleiras.</p>
+			<p class="assina"><span><em>Aurélio</em><small data-t="melhor.juri">O júri</small></span><span><svg viewBox="0 0 60 50" aria-hidden="true"><path d="M30 24c9 0 15 6 15 13 0 6-5 8-8 7-3-.8-4.600-1.400-7-1.400s-4 .6-7 1.400c-3 1-8-1-8-7 0-7 6-13 15-13Z"/><ellipse cx="12" cy="20" rx="5.200" ry="7"/><ellipse cx="24" cy="10.500" rx="5.400" ry="7.400"/><ellipse cx="37" cy="10.500" rx="5.400" ry="7.400"/><ellipse cx="48.500" cy="20" rx="5.200" ry="7"/></svg><small data-t="melhor.gato">Sardinha</small></span></p>
+		</article>
+	</div>
+</section>
+
+<div class="papelaria">
+<section id="gazeta" class="folha-de-secao">
+	<article class="jornal">
+		<header><p><span data-t="jornal.edicao">Edição do dia 110</span><span data-t="jornal.custa">Custa um bom-dia</span></p><h2 data-t="jornal.nome">Gazeta do Bairro</h2><p class="lema" data-t="jornal.lema">Circula entre a padaria e o ponto do 214</p></header>
+		<div class="primeira">
+			<h3 class="manchete" id="manchete"></h3>
+			<figure><canvas id="foto-capa" width="1200" height="800"></canvas><figcaption data-t="jornal.legenda">A loja ontem, bem na hora da foto.</figcaption></figure>
+			<div class="lide"><p data-t="jornal.lide">Quem passou ontem pela calçada viu fila na porta, gato na vitrine e uma equipe inteira acenando. “A gente começou com duas prateleiras”, contou a Bo, enquanto arrumava a gravata que não tem.</p>
+				<p class="acoes-capa"><button type="button" id="guardar" class="botao-chapa"><span data-t="jornal.guardar">Guardar a minha capa</span></button><button type="button" id="trocar" class="botao-linha" data-t="jornal.trocar">Trocar o nome da loja</button></p>
+			</div>
+		</div>
+		<div class="colunas">
+			<section class="mercado"><h3 data-t="jornal.mercado">O que a Gazeta avisa</h3><p data-t="jornal.mercadoP">O atacado muda todo dia. O jornal conta o que está em alta, o que encalhou e o que o Mercadão, seu concorrente, pôs em oferta.</p>
+				<ul><li><img src="img/jornal/gelo_up.webp" width="352" height="264" alt="" loading="lazy"><p><b data-t="jornal.alta">Em alta</b> <span data-t="jornal.altaP">Sorvete. O termômetro da praça derreteu.</span></p></li><li><img src="img/jornal/leite_down.webp" width="352" height="264" alt="" loading="lazy"><p><b data-t="jornal.baixa">Encalhou</b> <span data-t="jornal.baixaP">Leite. As vacas estão animadas demais.</span></p></li><li><img src="img/jornal/refri_pdown.webp" width="352" height="264" alt="" loading="lazy"><p><b data-t="jornal.rival">No Mercadão</b> <span data-t="jornal.rivalP">Refrigerante em oferta. Olho neles.</span></p></li></ul>
+				<div class="classificados"><h4 data-t="jornal.classi">Classificados</h4><p data-t="jornal.classi1">Vende-se bigode postiço, pouco uso. Falar com V., no Mercadão.</p><p data-t="jornal.classi2">Troco violão por tampões de ouvido. Vizinha do 3B.</p></div>
+			</section>
+			<section class="folhetim"><h3 data-t="jornal.folhetim">O caso da meia</h3><p class="chapeu" data-t="jornal.folhetimP">Folhetim em três dias, contado pela Bo</p><ol id="meia"><li><b>Dia 2</b><p>Achei uma meia solitária no corredor 2. Coloquei um cartaz: “Procura-se o outro pé”. Ninguém apareceu ainda.</p></li><li><b>Dia 9</b><p>Novidades da meia: uma criança diz que é do pé esquerdo. Um senhor diz que é do direito. A investigação continua.</p></li><li><b>Dia 25</b><p>Resolvido: a meia é do baterista da banda. Veio buscar e tocou um solo de agradecimento numa caixa de cereal.</p></li></ol><p class="nota-causos" data-t="jornal.causos">São 62 causos no jogo, no máximo um por dia.</p><img class="bo-jornal" src="img/bo.webp" width="710" height="760" alt="Bo" loading="lazy"></section>
+		</div>
+	</article>
+</section>
+
+<section id="vizinhos" class="folha-de-secao">
+	<div class="cabeca"><h2 data-t="vizinhos.h2">Gente que você vai conhecer</h2><p data-t="vizinhos.p">Todo mundo aqui tem nome, mania e história.</p></div>
+	<ul class="gondola" id="gondola"><li><div class="figura"><img src="img/vizinhos/rita.webp" alt="" loading="lazy"></div><div class="trilho"><div class="plaquinha"><b>Rita</b>Decorou o nome de todo cliente antes do almoço.</div></div></li><li><div class="figura"><img src="img/vizinhos/tonho.webp" alt="" loading="lazy"></div><div class="trilho"><div class="plaquinha"><b>Tonho</b>Fez um arranha-céu de pão. Vendemos o térreo primeiro.</div></div></li><li><div class="figura"><img src="img/vizinhos/vizinha3b.webp" alt="" loading="lazy"></div><div class="trilho"><div class="plaquinha"><b>Vizinha do 3B</b>Viu um OVNI em cima da loja. Era o drone do sobrinho.</div></div></li><li><div class="figura"><img src="img/vizinhos/sardinha.webp" alt="" loading="lazy"></div><div class="trilho"><div class="plaquinha"><b>Sardinha</b>Funcionário do mês. Não fez nada, mas também não quebrou nada.</div></div></li><li><div class="figura"><img src="img/vizinhos/hilario.webp" alt="" loading="lazy"></div><div class="trilho"><div class="plaquinha"><b>Seu Hilário</b>Pendurou a foto do gato perto do caixa.</div></div></li><li><div class="figura"><img src="img/vizinhos/juju.webp" alt="" loading="lazy"></div><div class="trilho"><div class="plaquinha"><b>Juju</b>Cobra uma bala por pedido. É a mais bem paga daqui.</div></div></li><li><div class="figura"><img src="img/vizinhos/motorista214.webp" alt="" loading="lazy"></div><div class="trilho"><div class="plaquinha"><b>Motorista do 214</b>Buzina um “oi” toda vez que passa.</div></div></li><li><div class="figura"><img src="img/vizinhos/valdir.webp" alt="" loading="lazy"></div><div class="trilho"><div class="plaquinha"><b>Seu Valdir</b>Gerente do Mercadão. Vem espiar de bigode postiço.</div></div></li><li><div class="figura"><img src="img/vizinhos/zuleica.webp" alt="" loading="lazy"></div><div class="trilho"><div class="plaquinha"><b>Dona Zuleica</b>Decide o que está na moda no bairro. Até cereal.</div></div></li><li><div class="figura"><img src="img/vizinhos/lu.webp" alt="" loading="lazy"></div><div class="trilho"><div class="plaquinha"><b>Lu</b>Apostou com a Rita quem atende mais rápido.</div></div></li><li><div class="figura"><img src="img/vizinhos/baterista.webp" alt="" loading="lazy"></div><div class="trilho"><div class="plaquinha"><b>Baterista</b>Procura uma meia. Toca em caixa de cereal.</div></div></li><li><div class="figura"><img src="img/vizinhos/pipoca.webp" alt="" loading="lazy"></div><div class="trilho"><div class="plaquinha"><b>Pipoca</b>Sentou na porta e não saiu mais.</div></div></li></ul>
+</section>
+
+<section id="jogo" class="folha-de-secao">
+	<div class="lado-a-lado">
+		<div class="cabeca"><h2 data-t="jogo.h2">Um dia de loja cabe entre dois pontos do 214.</h2><p data-t="jogo.p">São 3 minutos. Em pé, você joga com uma mão só. Deitado, vê mais da loja. Funciona sem internet e não pede cadastro.</p><button type="button" id="virar" class="botao-chapa"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7.500" y="3" width="9" height="18" rx="2.400"/><path d="M3.500 8.500a9.500 9.500 0 0 0 0 7M20.500 15.500a9.500 9.500 0 0 0 0-7"/></svg><span data-t="jogo.virar">Virar o celular</span></button></div>
+		<figure class="mao"><div class="celular" id="celular"><div class="tela"><video id="v-pe" muted loop playsinline preload="none" data-ta="jogo.video" aria-label="Gravação do jogo: a loja cheia, com a jogadora levando caixas do depósito para as prateleiras."></video><video id="v-deitado" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video></div></div><figcaption data-t="jogo.legenda">O jogo de verdade, gravado no dia 30.</figcaption></figure>
+	</div>
+	<div class="linha214" aria-hidden="true"><i class="ponto"><b>214</b></i><i class="ponto"><b>214</b></i><svg class="onibus" viewBox="0 0 230 118"><defs><linearGradient id="lt" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#FFE27A"/><stop offset=".55" stop-color="#FFC92E"/><stop offset="1" stop-color="#F2A81D"/></linearGradient><linearGradient id="vd" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#DFF6F4"/><stop offset="1" stop-color="#8CCBD0"/></linearGradient></defs><ellipse cx="116" cy="111" rx="104" ry="6" fill="#5B3A08" opacity=".22"/><path d="M12 32C12 16 22 8 38 8h152c17 0 27 8 29 24l3 34v24c0 6-4 10-10 10H22c-6 0-10-4-10-10Z" fill="url(#lt)"/><path d="M12 72h210v18c0 6-4 10-10 10H22c-6 0-10-4-10-10Z" fill="#2F6462"/><path d="M12 72h210v5H12z" fill="#FFF3DC"/><rect x="24" y="24" width="34" height="34" rx="9" fill="url(#vd)"/><rect x="66" y="24" width="34" height="34" rx="9" fill="url(#vd)"/><rect x="108" y="24" width="34" height="34" rx="9" fill="url(#vd)"/><path d="M176 33c0-5 4-9 9-9h11c8 0 12 4 13 11l3 23h-36Z" fill="url(#vd)"/><path d="M150 24h18v68h-18z" fill="#FFF3DC" opacity=".55"/><path d="M159 24v68" stroke="#D9951A" stroke-width="2"/><path d="M36 13h120" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".65"/><rect x="63" y="-8" width="64" height="24" rx="8" fill="#1E3F40"/><text x="95" y="10.500" font-family="Bagel Fat One" font-size="18" fill="#FFD23F" text-anchor="middle">214</text><circle cx="54" cy="98" r="15" fill="#22363A"/><circle cx="54" cy="98" r="7" fill="#E9DFC8"/><circle cx="184" cy="98" r="15" fill="#22363A"/><circle cx="184" cy="98" r="7" fill="#E9DFC8"/><rect x="213" y="78" width="9" height="8" rx="3" fill="#FFF6D8"/></svg></div>
+</section>
+
+<section id="encarte" class="folha-de-secao">
+	<div class="cabeca"><h2 data-t="encarte.h2">Encarte do dia</h2><p class="faixa" data-t="encarte.valido">Válido enquanto a Bo estiver acordada</p><p class="toque-leva" data-t="encarte.toque">Toque no que quiser levar. Sai tudo no cupom, lá no fim.</p></div>
+	<ul class="ofertas" id="ofertas"><li class="of-a"><svg class="estouro" viewBox="-100 -100 200 200" aria-hidden="true"><path d="M0.0 -98.0L10.4 -85.4L23.5 -95.2L30.5 -80.4L45.5 -86.8L48.9 -70.8L65.0 -73.4L64.4 -57.0L80.7 -55.7L76.1 -40.0L91.6 -34.8L83.5 -20.6L97.3 -11.8L86.0 -0.0L97.3 11.8L83.5 20.6L91.6 34.8L76.1 40.0L80.7 55.7L64.4 57.0L65.0 73.4L48.9 70.8L45.5 86.8L30.5 80.4L23.5 95.2L10.4 85.4L0.0 98.0L-10.4 85.4L-23.5 95.2L-30.5 80.4L-45.5 86.8L-48.9 70.8L-65.0 73.4L-64.4 57.0L-80.7 55.7L-76.1 40.0L-91.6 34.8L-83.5 20.6L-97.3 11.8L-86.0 0.0L-97.3 -11.8L-83.5 -20.6L-91.6 -34.8L-76.1 -40.0L-80.7 -55.7L-64.4 -57.0L-65.0 -73.4L-48.9 -70.8L-45.5 -86.8L-30.5 -80.4L-23.5 -95.2L-10.4 -85.4Z"/></svg><p><span class="n">23</span> <b>produtos</b> <span class="t">Do leite ao pão quentinho.</span></p></li><li class="of-b"><p><span class="n">3</span> <b>minutos</b> <span class="t">Cada dia de loja.</span></p></li><li class="of-c"><p><span class="n">0</span> <b>anúncios</b> <span class="t">E zero cadastro.</span></p></li><li class="of-d"><img class="figura" src="img/bo.webp" width="710" height="760" alt="" loading="lazy"><p><span class="n">62</span> <b>causos</b> <span class="t">Contados pela Bo, um por dia.</span></p></li><li class="of-e"><img class="figura" src="img/icones/cat.webp" width="160" height="160" alt="" loading="lazy"><p><span class="n">1</span> <b>gato</b> <span class="t">Dorme onde quer.</span></p></li><li class="of-f vale"><svg class="tesoura" viewBox="0 0 34 24" aria-hidden="true"><path d="m11 8 21 11M11 16 32 5"/><circle cx="7" cy="6" r="4.200"/><circle cx="7" cy="18" r="4.200"/></svg><img class="figura" src="img/icones/loyalty_card.webp" width="160" height="160" alt="" loading="lazy"><p><b>Carta da semana</b> <span class="t">Cada uma dá uma coisa e pede outra.</span></p></li><li class="of-g vale"><svg class="tesoura" viewBox="0 0 34 24" aria-hidden="true"><path d="m11 8 21 11M11 16 32 5"/><circle cx="7" cy="6" r="4.200"/><circle cx="7" cy="18" r="4.200"/></svg><img class="figura" src="img/icones/sunglasses.webp" width="160" height="160" alt="" loading="lazy"><p><b>Moda do bairro</b> <span class="t">Muda a cada 3 dias. Fique de olho.</span></p></li><li class="of-h vale"><svg class="tesoura" viewBox="0 0 34 24" aria-hidden="true"><path d="m11 8 21 11M11 16 32 5"/><circle cx="7" cy="6" r="4.200"/><circle cx="7" cy="18" r="4.200"/></svg><img class="figura" src="img/icones/plant.webp" width="160" height="160" alt="" loading="lazy"><p><b>Mude tudo de lugar</b> <span class="t">Prateleira, tapete, banco e planta.</span></p></li><li class="prod"><button type="button" data-p="leite" aria-label="Leite, R$ 4,99"><img src="img/icones/milk.webp" width="160" height="160" alt="" loading="lazy"><b>Leite</b><span class="tag"><small>R$</small>4<sup>99</sup></span><i></i></button></li><li class="prod"><button type="button" data-p="pao" aria-label="Pão, R$ 6,49"><img src="img/icones/bread.webp" width="160" height="160" alt="" loading="lazy"><b>Pão</b><span class="tag"><small>R$</small>6<sup>49</sup></span><i></i></button></li><li class="prod"><button type="button" data-p="maca" aria-label="Maçãs, R$ 2,49"><img src="img/icones/apple.webp" width="160" height="160" alt="" loading="lazy"><b>Maçãs</b><span class="tag"><small>R$</small>2<sup>49</sup></span><i></i></button></li><li class="prod"><button type="button" data-p="refri" aria-label="Refrigerante, R$ 7,99"><img src="img/icones/soda.webp" width="160" height="160" alt="" loading="lazy"><b>Refrigerante</b><span class="tag"><small>R$</small>7<sup>99</sup></span><i></i></button></li><li class="prod"><button type="button" data-p="cereal" aria-label="Cereal, R$ 12,90"><img src="img/icones/cereal.webp" width="160" height="160" alt="" loading="lazy"><b>Cereal</b><span class="tag"><small>R$</small>12<sup>90</sup></span><i></i></button></li><li class="prod"><button type="button" data-p="gelo" aria-label="Sorvete, R$ 10,90"><img src="img/icones/ice_cream.webp" width="160" height="160" alt="" loading="lazy"><b>Sorvete</b><span class="tag"><small>R$</small>10<sup>90</sup></span><i></i></button></li><li class="prod"><button type="button" data-p="banana" aria-label="Bananas, R$ 2,19"><img src="img/icones/banana.webp" width="160" height="160" alt="" loading="lazy"><b>Bananas</b><span class="tag"><small>R$</small>2<sup>19</sup></span><i></i></button></li><li class="prod"><button type="button" data-p="iogurte" aria-label="Iogurte, R$ 4,79"><img src="img/icones/yogurt.webp" width="160" height="160" alt="" loading="lazy"><b>Iogurte</b><span class="tag"><small>R$</small>4<sup>79</sup></span><i></i></button></li><li class="prod"><button type="button" data-p="deterg" aria-label="Detergente, R$ 4,49"><img src="img/icones/dish_soap.webp" width="160" height="160" alt="" loading="lazy"><b>Detergente</b><span class="tag"><small>R$</small>4<sup>49</sup></span><i></i></button></li><li class="prod"><button type="button" data-p="bala" aria-label="Balas, R$ 1,99"><img src="img/icones/candy.webp" width="160" height="160" alt="" loading="lazy"><b>Balas</b><span class="tag"><small>R$</small>1<sup>99</sup></span><i></i></button></li><li class="prod"><button type="button" data-p="alface" aria-label="Alface, R$ 2,99"><img src="img/icones/lettuce.webp" width="160" height="160" alt="" loading="lazy"><b>Alface</b><span class="tag"><small>R$</small>2<sup>99</sup></span><i></i></button></li><li class="prod"><button type="button" data-p="suco" aria-label="Suco, R$ 6,99"><img src="img/icones/juice.webp" width="160" height="160" alt="" loading="lazy"><b>Suco</b><span class="tag"><small>R$</small>6<sup>99</sup></span><i></i></button></li><li class="prod"><button type="button" data-p="papel" aria-label="Papel higiênico, R$ 8,49"><img src="img/icones/toilet_paper.webp" width="160" height="160" alt="" loading="lazy"><b>Papel higiênico</b><span class="tag"><small>R$</small>8<sup>49</sup></span><i></i></button></li><li class="prod"><button type="button" data-p="queijo" aria-label="Queijo, R$ 11,90"><img src="img/icones/cheese.webp" width="160" height="160" alt="" loading="lazy"><b>Queijo</b><span class="tag"><small>R$</small>11<sup>90</sup></span><i></i></button></li><li class="prod"><button type="button" data-p="cafe" aria-label="Café, R$ 17,90"><img src="img/icones/coffee.webp" width="160" height="160" alt="" loading="lazy"><b>Café</b><span class="tag"><small>R$</small>17<sup>90</sup></span><i></i></button></li><li class="prod"><button type="button" data-p="paoq" aria-label="Pão quentinho, R$ 5,99"><img src="img/icones/fresh_rolls.webp" width="160" height="160" alt="" loading="lazy"><b>Pão quentinho</b><span class="tag"><small>R$</small>5<sup>99</sup></span><i></i></button></li><li class="prod"><button type="button" data-p="flores" aria-label="Flores, R$ 11,90"><img src="img/icones/flowers.webp" width="160" height="160" alt="" loading="lazy"><b>Flores</b><span class="tag"><small>R$</small>11<sup>90</sup></span><i></i></button></li><li class="prod"><button type="button" data-p="racao" aria-label="Ração, R$ 17,90"><img src="img/icones/pet_food.webp" width="160" height="160" alt="" loading="lazy"><b>Ração</b><span class="tag"><small>R$</small>17<sup>90</sup></span><i></i></button></li><li class="prod"><button type="button" data-p="bolo" aria-label="Bolo da Cida, R$ 14,90"><img src="img/icones/cida_cake.webp" width="160" height="160" alt="" loading="lazy"><b>Bolo da Cida</b><span class="tag"><small>R$</small>14<sup>90</sup></span><i></i></button></li><li class="prod"><button type="button" data-p="presunto" aria-label="Presunto, R$ 10,90"><img src="img/icones/ham.webp" width="160" height="160" alt="" loading="lazy"><b>Presunto</b><span class="tag"><small>R$</small>10<sup>90</sup></span><i></i></button></li><li class="prod"><button type="button" data-p="fatiado" aria-label="Queijo fatiado, R$ 12,90"><img src="img/icones/sliced_cheese.webp" width="160" height="160" alt="" loading="lazy"><b>Queijo fatiado</b><span class="tag"><small>R$</small>12<sup>90</sup></span><i></i></button></li><li class="prod"><button type="button" data-p="azeite" aria-label="Azeite, R$ 23,90"><img src="img/icones/olive_oil.webp" width="160" height="160" alt="" loading="lazy"><b>Azeite</b><span class="tag"><small>R$</small>23<sup>90</sup></span><i></i></button></li><li class="prod"><button type="button" data-p="chocolate" aria-label="Chocolate fino, R$ 15,90"><img src="img/icones/chocolate.webp" width="160" height="160" alt="" loading="lazy"><b>Chocolate fino</b><span class="tag"><small>R$</small>15<sup>90</sup></span><i></i></button></li></ul>
+	<p class="letrinhas" data-t="encarte.rodape">Imagens meramente ilustrativas, menos o gato. O gato é exatamente assim.</p>
+</section>
+</div>
+
+<section id="convite" class="ato fim" data-ato="fim">
+	<div class="palco">
+		<div class="chamada">
+			<h2 id="fim-h2" data-t="fim.h2">Vire a placa.</h2>
+			<p id="fim-p" data-t="fim.p">O nome já está pintado e a prateleira está cheia. Só falta abrir.</p>
+			<button type="button" id="placa" class="placa-porta" aria-pressed="false" data-ta="fim.vira" aria-label="Virar a placa"><span class="cordao" aria-hidden="true"></span><span class="vira"><span class="frente" data-t="fim.fechado">FECHADO</span><span class="verso" data-t="fim.aberto">ABERTO</span></span></button>
+			<div class="acao"><a class="botao" data-cta href="#convite" rel="noopener"><span data-t="cta">Entrar no teste</span></a></div>
+		</div>
+	</div>
+</section>
+</main>
+
+<footer class="rodape">
+	<div class="impressora"><div class="cupom nota">
+		<p class="cupom-loja" data-loja></p><p class="cupom-titulo" data-t="nota.titulo">Cupom da visita</p>
+		<table><thead><tr><th data-t="nota.item">Item</th><th data-t="nota.qtd">Qtd</th></tr></thead><tbody id="nota"></tbody><tfoot><tr><th data-t="nota.total">Total</th><td data-t="nota.totalV">um bom-dia</td></tr></tfoot></table>
+		<p class="volte" data-t="nota.volte">Volte sempre!</p>
+		<svg class="barras" id="barras" viewBox="0 0 200 40" preserveAspectRatio="none" aria-hidden="true"><rect x="2" width="2" height="40"/><rect x="6" width="2" height="40"/><rect x="9" width="1" height="40"/><rect x="12" width="3" height="40"/><rect x="16" width="2" height="40"/><rect x="21" width="1" height="40"/><rect x="24" width="3" height="40"/><rect x="30" width="1" height="40"/><rect x="34" width="1" height="40"/><rect x="37" width="1" height="40"/><rect x="41" width="3" height="40"/><rect x="45" width="2" height="40"/><rect x="48" width="2" height="40"/><rect x="53" width="2" height="40"/><rect x="56" width="1" height="40"/><rect x="59" width="2" height="40"/><rect x="62" width="2" height="40"/><rect x="67" width="2" height="40"/><rect x="72" width="1" height="40"/><rect x="76" width="2" height="40"/><rect x="79" width="2" height="40"/><rect x="83" width="1" height="40"/><rect x="86" width="2" height="40"/><rect x="89" width="3" height="40"/><rect x="94" width="2" height="40"/><rect x="98" width="3" height="40"/><rect x="102" width="1" height="40"/><rect x="106" width="1" height="40"/><rect x="110" width="1" height="40"/><rect x="114" width="1" height="40"/><rect x="118" width="1" height="40"/><rect x="122" width="1" height="40"/><rect x="126" width="1" height="40"/><rect x="128" width="2" height="40"/><rect x="132" width="2" height="40"/><rect x="135" width="2" height="40"/><rect x="140" width="2" height="40"/><rect x="144" width="1" height="40"/><rect x="146" width="1" height="40"/><rect x="150" width="1" height="40"/><rect x="153" width="3" height="40"/><rect x="159" width="2" height="40"/><rect x="163" width="3" height="40"/><rect x="167" width="1" height="40"/><rect x="171" width="3" height="40"/><rect x="175" width="2" height="40"/><rect x="180" width="2" height="40"/><rect x="183" width="2" height="40"/><rect x="186" width="3" height="40"/><rect x="192" width="1" height="40"/><rect x="195" width="1" height="40"/></svg>
+		<p class="feito"><span data-t="nota.feito">YASS é um jogo da</span><img src="img/luhno.svg" width="300" height="120" alt="Luhno Apps"></p>
+		<p class="links"><a href="https://luhno.github.io/yass-releases/privacidade/" data-t="nota.privacidade">Política de privacidade</a><span data-t="nota.ano">© 2026 Luhno Apps</span></p>
+	</div></div>
+</footer>
+
+<div id="balao" role="status"></div>
+<canvas id="papelzinho" aria-hidden="true"></canvas>
+<dialog id="capa"><img alt=""><p class="saiu">Saiu na edição de hoje. Pode mandar para a família.</p><form method="dialog"><button type="button" class="botao-chapa" id="mandar" data-t="jornal.mandar" hidden>Mandar para alguém</button><a class="botao-linha" id="baixar" download="yass.jpg" data-t="jornal.baixar" hidden>Baixar a imagem</a><button class="botao-linha" data-t="jornal.fechar">Fechar</button></form></dialog>
+<noscript><style>#porta,.folhinha,#sol,.etiqueta-nome,#balao{display:none}</style></noscript>
+<script type="module" src="site.js"></script>
+</body>
+</html>
